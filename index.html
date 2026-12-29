@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mèo mắt mơ</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    @import url('https://googleapis.com');
+
     :root {
       --bg-earth: #f4eee1;
       --dot-earth: #dfd3be;
@@ -44,7 +43,6 @@
       margin: 0 auto;
     }
 
-    /* thanh tiêu đề thu nhỏ căn giữa dùng font Pixelify Sans */
     .header-banner {
       background: var(--card-bg);
       border: 3px solid var(--brown-dark);
@@ -92,7 +90,6 @@
       display: block;
     }
 
-    /* thanh điều hướng 5 mục o1 - o5 */
     nav {
       display: flex;
       gap: 10px;
@@ -125,7 +122,6 @@
       box-shadow: 1px 1px 0px var(--brown-dark);
     }
 
-    /* ẩn hiện từng mục riêng biệt */
     .tab-section {
       display: none;
     }
@@ -140,7 +136,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* khung thẻ nội dung */
     .earth-card {
       background: var(--card-bg);
       border: 3px solid var(--brown-dark);
@@ -166,7 +161,6 @@
       word-wrap: break-word;
     }
 
-    /* nội dung giới thiệu dùng font VT323 chuẩn retro đầu 2000 và chống tràn khung */
     .intro-content {
       font-family: 'VT323', monospace;
       font-size: 23px;
@@ -184,7 +178,6 @@
       margin-bottom: 0;
     }
 
-    /* thanh công cụ điều hành ẩn (chỉ hiện khi nhấp 3 lần vào tiêu đề) */
     .admin-toolbar {
       display: none;
       background: var(--amber-soft);
@@ -226,7 +219,6 @@
       background: var(--brown-light);
     }
 
-    /* viền nét đứt khi người điều hành bật chế độ sửa chữ */
     .intro-content.editing {
       background: #ffffff;
       border: 2px dashed var(--green-moss);
@@ -250,7 +242,6 @@
 
   <div class="container">
 
-    <!-- thanh tiêu đề (nhấp nhanh 3 lần vào "mèo mắt mơ" để bật/tắt chế độ điều hành) -->
     <header class="header-banner">
       <div class="site-title" id="secret-trigger">
         <span class="pixel-icon" aria-hidden="true">
@@ -281,7 +272,6 @@
       <div class="admin-indicator">⚙ chế độ điều hành</div>
     </header>
 
-    <!-- thanh điều hướng 5 mục -->
     <nav>
       <button type="button" class="tab-btn active" onclick="openTab('gioi-thieu', this)">o1 giới thiệu</button>
       <button type="button" class="tab-btn" onclick="openTab('san-pham', this)">o2 sản phẩm</button>
@@ -290,7 +280,6 @@
       <button type="button" class="tab-btn" onclick="openTab('phan-hoi', this)">o5 phản hồi</button>
     </nav>
 
-    <!-- o1. giới thiệu -->
     <section id="gioi-thieu" class="earth-card tab-section active">
       <div class="card-header">o1. giới thiệu</div>
       <div class="card-body">
@@ -311,4 +300,26 @@
           <p>khi sử dụng sản phẩm của mình thì hãy ghi nguồn nhé, bạn có thể ghi nguồn "mèo mắt mơ" hoặc "lý duyên trà" một trong hai đều được. cấm bán/tặng lại dưới mọi hình thức, mình phát hiện được thì sẽ thu hồi sản phẩm.</p>
           <p>cảm ơn bạn đã đọc hết, chúc bạn ngày an lành.</p>
         </div>
+
+        <div class="admin-hint" id="admin-hint">
+          * mẹo: bấm "✎ sửa nội dung" để gõ trực tiếp vào khung chữ phía trên, xong việc bấm "💾 lưu code" để dán đè lên github.
+        </div>
+
+      </div>
+    </section>
+
+    <section id="san-pham" class="earth-card tab-section">
+      <div class="card-header">o2. sản phẩm</div>
+      <div class="card-body"></div>
+    </section>
+
+    <section id="bang-phi" class="earth-card tab-section">
+      <div class="card-header">o3. bảng phí</div>
+      <div class="card-body"></div>
+    </section>
+
+    <section id="luu-y" class="earth-card tab-section">
+      <div class="card-header">o4. lưu ý</div>
+      <div class="card-body"></div>
+    </section>
 
