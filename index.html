@@ -1,112 +1,314 @@
-html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang chủ</title>
+  <title>mèo mắt mơ</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
-      background-color: #f9fafb;
+    :root {
+      --bg-earth: #f4eee1;
+      --dot-earth: #dfd3be;
+      --card-bg: #fbf8f1;
+      --brown-dark: #4a3321;
+      --brown-wood: #7c5638;
+      --brown-light: #e8decb;
+      --green-moss: #5a7247;
+      --green-sage: #dce5d2;
+      --green-deep: #3f5231;
+      --amber-soft: #f2e3c2;
+      --text-main: #3d2a1b;
     }
+
+    * {
+      box-sizing: border-box;
+      text-transform: lowercase;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 80px;
+      background-color: var(--bg-earth);
+      background-image: radial-gradient(var(--dot-earth) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: var(--text-main);
+      font-family: 'Pixelify Sans', 'VT323', monospace;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* thanh tiêu đề thu nhỏ căn giữa kèm biểu tượng cửa hàng & con mèo */
+    .header-banner {
+      background: var(--card-bg);
+      border: 3px solid var(--brown-dark);
+      box-shadow: 5px 5px 0px var(--brown-dark);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .pixel-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-indicator {
+      display: none;
+      position: absolute;
+      right: 12px;
+      bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    body.admin-active .admin-indicator {
+      display: block;
+    }
+
+    /* thanh điều hướng 5 mục o1 - o5 */
     nav {
       display: flex;
-      gap: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #e5e7eb;
-      margin-bottom: 32px;
+      gap: 10px;
       flex-wrap: wrap;
-    }
-    nav a {
-      color: #0969da;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    nav a:hover { text-decoration: underline; }
-    section {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 24px;
+      justify-content: center;
       margin-bottom: 24px;
     }
-    h2 { margin-top: 0; font-size: 20px; color: #111; }
-    table {
+
+    .tab-btn {
+      background: var(--brown-light);
+      color: var(--brown-dark);
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 3px solid var(--brown-dark);
+      box-shadow: 3px 3px 0px var(--brown-dark);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--green-sage);
+    }
+
+    .tab-btn.active {
+      background: var(--green-moss);
+      color: #fbf8f1;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--brown-dark);
+    }
+
+    /* ẩn hiện từng mục riêng biệt */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* khung thẻ nội dung */
+    .earth-card {
+      background: var(--card-bg);
+      border: 3px solid var(--brown-dark);
+      box-shadow: 6px 6px 0px var(--brown-dark);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--brown-wood);
+      color: #fbf8f1;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-bottom: 3px solid var(--brown-dark);
+    }
+
+    .card-body {
+      padding: 22px 24px;
+      min-height: 180px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* khung văn bản giới thiệu chống tràn khung */
+    .intro-content {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
+      padding: 4px;
+      outline: none;
     }
-    th, td {
-      border: 1px solid #e5e7eb;
-      padding: 12px;
-      text-align: left;
-      height: 24px;
+
+    .intro-content p {
+      margin: 0 0 14px 0;
     }
-    th { background-color: #f3f4f6; }
-    .note-box {
-      background-color: #fffbeb;
-      border-color: #fde68a;
+
+    .intro-content p:last-child {
+      margin-bottom: 0;
     }
-    ul { margin: 8px 0 0 0; padding-left: 20px; }
+
+    /* thanh công cụ điều hành ẩn (chỉ hiện khi nhấp 3 lần vào tiêu đề) */
+    .admin-toolbar {
+      display: none;
+      background: var(--amber-soft);
+      border: 2px dashed var(--brown-dark);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    body.admin-active .admin-toolbar {
+      display: flex;
+    }
+
+    .admin-btn {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 2px solid var(--brown-dark);
+      box-shadow: 2px 2px 0px var(--brown-dark);
+      background: var(--green-sage);
+      color: var(--brown-dark);
+      cursor: pointer;
+    }
+
+    .admin-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--brown-dark);
+    }
+
+    .admin-btn.save {
+      background: var(--green-moss);
+      color: #fbf8f1;
+    }
+
+    .admin-btn.close {
+      background: var(--brown-light);
+    }
+
+    /* viền nét đứt khi người điều hành bật chế độ sửa chữ */
+    .intro-content.editing {
+      background: #ffffff;
+      border: 2px dashed var(--green-moss);
+      padding: 14px;
+    }
+
+    .admin-hint {
+      display: none;
+      font-size: 14px;
+      color: var(--brown-wood);
+      margin-top: 14px;
+    }
+
+    body.admin-active .admin-hint {
+      display: block;
+    }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="#gioi-thieu">Giới thiệu</a>
-    <a href="#san-pham">Sản phẩm</a>
-    <a href="#bang-phi">Bảng phí</a>
-    <a href="#luu-y">Lưu ý</a>
-  </nav>
+  <div class="container">
 
-  <section id="gioi-thieu">
-    <h2>Giới thiệu</h2>
-    <p></p>
-  </section>
+    <!-- thanh tiêu đề (nhấp nhanh 3 lần vào "mèo mắt mơ" để bật/tắt chế độ điều hành) -->
+    <header class="header-banner">
+      <div class="site-title" id="secret-trigger">
+        <!-- biểu tượng cửa hàng pixel -->
+        <span class="pixel-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="12" height="2" fill="#5a7247"/>
+            <rect x="1" y="4" width="14" height="3" fill="#7c5638"/>
+            <rect x="2" y="7" width="12" height="7" fill="#e8decb"/>
+            <rect x="4" y="9" width="3" height="5" fill="#4a3321"/>
+            <rect x="9" y="9" width="3" height="3" fill="#5a7247"/>
+            <rect x="1" y="14" width="14" height="1" fill="#4a3321"/>
+          </svg>
+        </span>
+        <span>mèo mắt mơ</span>
+        <!-- biểu tượng con mèo pixel -->
+        <span class="pixel-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="3" y="2" width="2" height="2" fill="#4a3321"/>
+            <rect x="11" y="2" width="2" height="2" fill="#4a3321"/>
+            <rect x="3" y="4" width="10" height="8" fill="#7c5638"/>
+            <rect x="5" y="7" width="2" height="2" fill="#fbf8f1"/>
+            <rect x="9" y="7" width="2" height="2" fill="#fbf8f1"/>
+            <rect x="7" y="9" width="2" height="1" fill="#e8decb"/>
+            <rect x="2" y="8" width="1" height="1" fill="#4a3321"/>
+            <rect x="13" y="8" width="1" height="1" fill="#4a3321"/>
+            <rect x="4" y="12" width="8" height="2" fill="#5a7247"/>
+          </svg>
+        </span>
+      </div>
+      <div class="admin-indicator">⚙ chế độ điều hành</div>
+    </header>
 
-  <section id="san-pham">
-    <h2>Sản phẩm</h2>
-    <p></p>
-  </section>
+    <!-- thanh điều hướng 5 mục -->
+    <nav>
+      <button type="button" class="tab-btn active" onclick="openTab('gioi-thieu', this)">o1 giới thiệu</button>
+      <button type="button" class="tab-btn" onclick="openTab('san-pham', this)">o2 sản phẩm</button>
+      <button type="button" class="tab-btn" onclick="openTab('bang-phi', this)">o3 bảng phí</button>
+      <button type="button" class="tab-btn" onclick="openTab('luu-y', this)">o4 lưu ý</button>
+      <button type="button" class="tab-btn" onclick="openTab('phan-hoi', this)">o5 phản hồi</button>
+    </nav>
 
-  <section id="bang-phi">
-    <h2>Bảng phí</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Hạng mục</th>
-          <th>Chi tiết</th>
-          <th>Mức phí</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+    <!-- o1. giới thiệu -->
+    <section id="gioi-thieu" class="earth-card tab-section active">
+      <div class="card-header">o1. giới thiệu</div>
+      <div class="card-body">
 
-  <section id="luu-y" class="note-box">
-    <h2>Lưu ý</h2>
-    <ul>
-      <li></li>
-      <li></li>
-    </ul>
-  </section>
+        <!-- thanh nút chỉnh sửa chỉ hiện với người điều hành -->
+        <div class="admin-toolbar">
+          <button type="button" class="admin-btn" id="btn-toggle-edit" onclick="toggleEditIntro()">✎ sửa nội dung</button>
+          <button type="button" class="admin-btn save" onclick="copyCleanHTML()">💾 lưu code</button>
+          <button type="button" class="admin-btn close" onclick="toggleAdmin(false)">đóng</button>
+        </div>
 
-</body>
-</html>
+        <div class="intro-content" id="intro-text" contenteditable="false">
+          <p>"mèo mắt mơ" - là safe-zone của mình, thế nên mình không tiếp những ai có hiềm khích hay không có thiện cảm với mình nhé!</p>
+          <p>ở đây có tên trung, có sign, có cả vài câu trích mình tìm được và rất thích chúng.<br>
+          mình sẽ lưu hết sample mới nhất của mình ở đây (tính từ 2027), nếu tên nào mình ghi chú là chưa có chủ mà khiến bạn ưng ý thì hãy tìm mình qua hộp thư nha.</p>
+          <p>mình nhận đơn nghĩ/giải nghĩa (tùy lúc), còn trích nếu bạn thấy mình update thêm thì đó là sở thích của mình.</p>
+          <p>mình không nhận đơn qua tin nhắn, thường thì sẽ mở bài tìm đơn vào dịp gì đó và sẽ có chút phí nhỏ cho sản phẩm mình gửi đến bạn.</p>
+          <p>mình mong bạn sẽ xem qua thật kĩ sản phẩm, bảng giá, lưu ý trước khi đặt đơn vì mình không muốn những tranh cãi không đáng có xảy ra.</p>
+          <p>khi sử dụng sản phẩm của mình thì hãy ghi nguồn nhé, bạn có thể ghi nguồn "mèo mắt mơ" hoặc "lý duyên trà" một trong hai đều được. cấm bán/tặng lại dưới mọi hình thức, mình phát hiện được thì sẽ thu hồi sản phẩm.</p>
+          <p>cảm ơn bạn đã đọc hết, chúc bạn ngày an lành.</p>
+        </div>
+
+        <div class="admin-hint" id="admin-hint">
+          * mẹo: bấm "✎ sửa nội dung" để gõ trực tiếp vào khung chữ phía trên, xong việc bấm "💾 lưu code" để dán đè lên github.
+        </div>
+
+      </div>
+    </section>
