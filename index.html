@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mèo mắt mơ</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap');
+    /* Font hỗ trợ đầy đủ tiếng Việt phong cách retro 2000s / máy tính cổ */
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
 
     :root {
-      --bg-earth: #f4eee1;
-      --dot-earth: #dfd3be;
+      --bg-earth: #f6efe2;
+      --grid-line: #e4d8c3;
+      --grid-inner: #e9decb;
       --card-bg: #fbf8f1;
       --panel-bg: #efe7d6;
       --brown-dark: #4a3321;
@@ -29,13 +31,16 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 80px;
+      padding: 28px 16px 80px;
       background-color: var(--bg-earth);
-      background-image: radial-gradient(var(--dot-earth) 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
+      /* Nền kẻ ô caro */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--text-main);
-      font-family: 'VT323', 'Pixelify Sans', monospace;
-      font-size: 20px;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 16px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -58,8 +63,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
       border: 2px solid var(--brown-dark);
     }
 
@@ -77,16 +83,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Courier Prime', monospace;
       font-size: 14px;
       font-weight: bold;
       cursor: pointer;
+      user-select: none;
+    }
+
+    .win-btn:hover {
+      background: var(--amber-soft);
     }
 
     .sub-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 8px 16px;
+      padding: 14px 8px 16px;
       border-bottom: 2px dashed var(--brown-wood);
       margin-bottom: 16px;
       gap: 12px;
@@ -96,17 +108,21 @@
     .sys-tag {
       background: var(--amber-soft);
       border: 2px solid var(--brown-dark);
-      padding: 4px 10px;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
+      padding: 5px 12px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .brand-title {
-      font-family: 'Pixelify Sans', monospace;
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 32px;
       font-weight: 700;
       color: var(--brown-dark);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
     .main-grid {
@@ -131,26 +147,42 @@
     .sub-titlebar {
       background: var(--brown-light);
       border-bottom: 2px solid var(--brown-dark);
-      padding: 5px 8px;
+      padding: 6px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
     }
 
+    .title-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Khung bên trái cũng kẻ ô caro nhẹ nhàng */
     .viewer-body {
       padding: 16px;
-      min-height: 360px;
-      background: var(--card-bg);
+      min-height: 365px;
+      background-color: var(--card-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-inner) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-inner) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     .panel-breadcrumb {
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
       color: var(--green-deep);
       margin-bottom: 10px;
       padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .menu-list {
@@ -169,8 +201,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 20px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
       color: var(--text-main);
       cursor: pointer;
       text-align: left;
@@ -185,6 +218,7 @@
     .menu-item.active {
       background: var(--green-sage);
       border-color: var(--green-deep);
+      box-shadow: 3px 3px 0 var(--green-deep);
     }
 
     .plus-box {
@@ -195,32 +229,62 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 16px;
       flex-shrink: 0;
+    }
+
+    .cute-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      image-rendering: pixelated;
     }
 
     .section-box {
       border: 2px solid var(--brown-dark);
       background: var(--panel-bg);
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 3px 3px 0 var(--brown-light);
     }
 
     .section-box h3 {
-      margin: 0 0 8px;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 22px;
+      margin: 0 0 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
       color: var(--green-deep);
+      border-bottom: 1.5px dashed var(--brown-wood);
+      padding-bottom: 6px;
+    }
+
+    .section-box p {
+      margin: 8px 0;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 8px;
+      color: var(--brown-dark);
     }
 
     .btn-retro {
+      margin-top: 4px;
       background: var(--green-moss);
       color: #fff;
       border: 2px solid var(--brown-dark);
       box-shadow: 2px 2px 0 var(--brown-dark);
-      padding: 6px 14px;
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
+      padding: 7px 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
       cursor: pointer;
     }
 
@@ -230,21 +294,34 @@
 
     input, textarea, select {
       width: 100%;
-      padding: 8px;
+      padding: 8px 10px;
       margin-top: 4px;
       margin-bottom: 10px;
       border: 2px solid var(--brown-dark);
       background: var(--card-bg);
       color: var(--text-main);
-      font-family: 'VT323', monospace;
-      font-size: 19px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      background: #fffdf7;
+      border-color: var(--green-moss);
     }
   </style>
 </head>
 <body>
   <div class="desktop-frame">
     <div class="window-bar">
-      <span>meomatmo.exe</span>
+      <span class="title-with-icon">
+        <svg class="cute-icon" style="width:18px;height:18px;" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="2" width="14" height="12" fill="#fbf8f1" stroke="#4a3321" stroke-width="1.5"/>
+          <rect x="1" y="2" width="14" height="4" fill="#d9a574"/>
+          <circle cx="4" cy="4" r="1" fill="#4a3321"/>
+        </svg>
+        meomatmo.exe
+      </span>
       <div class="win-controls">
         <span class="win-btn">_</span>
         <span class="win-btn">□</span>
@@ -253,7 +330,20 @@
     </div>
 
     <div class="sub-header">
-      <div class="sys-tag">blu3adw.ryu.sys</div>
+      <div class="sys-tag">
+        <!-- Icon mèo cute SVG -->
+        <svg class="cute-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M5 10L4 4L9 7H15L20 4L19 10C20 12 20 18 12 19C4 18 4 12 5 10Z" fill="#f7e7ce" stroke="#4a3321" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M6.5 6.5L8.5 8L6 9Z" fill="#e59d8d"/>
+          <path d="M17.5 6.5L15.5 8L18 9Z" fill="#e59d8d"/>
+          <circle cx="9.2" cy="12.5" r="1.2" fill="#4a3321"/>
+          <circle cx="14.8" cy="12.5" r="1.2" fill="#4a3321"/>
+          <ellipse cx="7.2" cy="14.3" rx="1.3" ry="0.7" fill="#f0b6a8"/>
+          <ellipse cx="16.8" cy="14.3" rx="1.3" ry="0.7" fill="#f0b6a8"/>
+          <path d="M11 13.8L12 14.8L13 13.8" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        blu3adw.ryu.sys
+      </div>
       <div class="brand-title">mèo mắt mơ</div>
     </div>
 
@@ -261,7 +351,7 @@
       <!-- Cửa sổ hiển thị nội dung bên trái -->
       <div class="sub-window">
         <div class="sub-titlebar">
-          <span id="viewer-title">trang chủ</span>
+          <span id="viewer-title">giới thiệu</span>
           <span class="win-btn" onclick="openSection('gioi-thieu')">×</span>
         </div>
         <div class="viewer-body" id="viewer-content"></div>
@@ -269,10 +359,21 @@
 
       <!-- Cột phải: quản lý thư mục • bảng điều khiển -->
       <div>
-        <div class="panel-breadcrumb">→ quản lý thư mục • bảng điều khiển</div>
+        <div class="panel-breadcrumb">
+          <span>→</span>
+          <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V7Z" fill="#f2d593" stroke="#4a3321" stroke-width="2"/>
+          </svg>
+          <span>quản lý thư mục • bảng điều khiển</span>
+        </div>
         <div class="sub-window">
           <div class="sub-titlebar">
-            <span>bảng điều khiển</span>
+            <span class="title-with-icon">
+              <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none">
+                <path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V7Z" fill="#e8c37a" stroke="#4a3321" stroke-width="2"/>
+              </svg>
+              bảng điều khiển
+            </span>
             <div class="win-controls">
               <span class="win-btn">_</span>
               <span class="win-btn">□</span>
@@ -283,142 +384,5 @@
           <div class="menu-list">
             <button class="menu-item active" data-key="gioi-thieu" onclick="openSection('gioi-thieu')">
               <span class="plus-box">+</span>
-              <span>🏠 giới thiệu</span>
-            </button>
-            <button class="menu-item" data-key="san-pham" onclick="openSection('san-pham')">
-              <span class="plus-box">+</span>
-              <span>🧺 sản phẩm</span>
-            </button>
-            <button class="menu-item" data-key="bang-phi" onclick="openSection('bang-phi')">
-              <span class="plus-box">+</span>
-              <span>🧮 bảng phí</span>
-            </button>
-            <button class="menu-item" data-key="luu-y" onclick="openSection('luu-y')">
-              <span class="plus-box">+</span>
-              <span>⚠️ lưu ý</span>
-            </button>
-            <button class="menu-item" data-key="phan-hoi" onclick="openSection('phan-hoi')">
-              <span class="plus-box">+</span>
-              <span>💬 phản hồi</span>
-            </button>
-            <button class="menu-item" data-key="don-hang" onclick="openSection('don-hang')">
-              <span class="plus-box">+</span>
-              <span>🛒 đơn hàng</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const sections = {
-      'gioi-thieu': {
-        title: 'giới thiệu',
-        html: `
-          <div class="section-box">
-            <h3>mèo mắt mơ</h3>
-            <p>chào mừng bạn đến với hệ thống lưu trữ và đặt món của mèo mắt mơ.</p>
-            <p>chọn một mục ở bảng điều khiển bên phải để xem chi tiết.</p>
-          </div>
-        `
-      },
-      'san-pham': {
-        title: 'sản phẩm',
-        html: `
-          <div class="section-box">
-            <h3>danh sách sản phẩm</h3>
-            <p>• bánh quy bơ ấm — 35.000đ</p>
-            <p>• trà sữa gạo rang — 40.000đ</p>
-            <p>• set quà mèo mắt mơ — 120.000đ</p>
-          </div>
-        `
-      },
-      'bang-phi': {
-        title: 'bảng phí',
-        html: `
-          <div class="section-box">
-            <h3>bảng phí & giao nhận</h3>
-            <p>• phí giao tiêu chuẩn: 15.000đ</p>
-            <p>• miễn phí giao cho đơn từ 150.000đ</p>
-          </div>
-        `
-      },
-      'luu-y': {
-        title: 'lưu ý',
-        html: `
-          <div class="section-box">
-            <h3>lưu ý quan trọng</h3>
-            <p>• vui lòng kiểm tra kỹ thông tin trước khi gửi đơn hàng.</p>
-            <p>• các món tươi làm trong ngày nên đặt trước ít nhất 2 tiếng.</p>
-          </div>
-        `
-      },
-      'phan-hoi': {
-        title: 'phản hồi',
-        html: `
-          <div class="section-box">
-            <h3>gửi phản hồi</h3>
-            <label>lời nhắn của bạn</label>
-            <textarea id="fb-input" rows="3" placeholder="nhập góp ý hoặc cảm nhận..."></textarea>
-            <button class="btn-retro" onclick="sendFeedback()">gửi phản hồi</button>
-            <p id="fb-status"></p>
-          </div>
-        `
-      },
-      'don-hang': {
-        title: 'đơn hàng',
-        html: `
-          <div class="section-box">
-            <h3>tạo đơn hàng</h3>
-            <label>tên của bạn</label>
-            <input id="ord-name" type="text" placeholder="nhập tên..." />
-            <label>sản phẩm</label>
-            <select id="ord-item">
-              <option>bánh quy bơ ấm — 35.000đ</option>
-              <option>trà sữa gạo rang — 40.000đ</option>
-              <option>set quà mèo mắt mơ — 120.000đ</option>
-            </select>
-            <button class="btn-retro" onclick="submitOrder()">đặt ngay</button>
-            <p id="ord-status"></p>
-          </div>
-        `
-      }
-    };
-
-    function openSection(key) {
-      const data = sections[key] || sections['gioi-thieu'];
-      document.getElementById('viewer-title').textContent = data.title;
-      document.getElementById('viewer-content').innerHTML = data.html;
-
-      document.querySelectorAll('.menu-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.key === key);
-      });
-    }
-
-    function sendFeedback() {
-      const val = document.getElementById('fb-input')?.value.trim();
-      const status = document.getElementById('fb-status');
-      if (!val) {
-        status.textContent = 'vui lòng nhập nội dung phản hồi.';
-        return;
-      }
-      status.textContent = 'đã ghi nhận phản hồi của bạn!';
-      document.getElementById('fb-input').value = '';
-    }
-
-    function submitOrder() {
-      const name = document.getElementById('ord-name')?.value.trim();
-      const item = document.getElementById('ord-item')?.value;
-      const status = document.getElementById('ord-status');
-      if (!name) {
-        status.textContent = 'vui lòng nhập tên trước khi đặt.';
-        return;
-      }
-      status.textContent = `đã tạo đơn cho ${name}: ${item}.`;
-    }
-
-    openSection('gioi-thieu');
-  </script>
-</body>
-</html>
+              <svg class="cute-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M4 11L12 4L20 11V19C20 19.6 19.6 20 19 20H5C4.4 20 4 19.6 4 19V11Z" fill="#f7e7ce" stroke="#4a3321" stroke-width="2" stroke-linejoin="round"/>
