@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mèo mắt mơ</title>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap');
+
     :root {
       --bg-earth: #f4eee1;
       --dot-earth: #dfd3be;
       --card-bg: #fbf8f1;
+      --panel-bg: #efe7d6;
       --brown-dark: #4a3321;
       --brown-wood: #7c5638;
       --brown-light: #e8decb;
@@ -32,293 +34,391 @@
       background-image: radial-gradient(var(--dot-earth) 1.5px, transparent 1.5px);
       background-size: 20px 20px;
       color: var(--text-main);
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .header-banner {
-      background: var(--card-bg);
-      border: 3px solid var(--brown-dark);
-      box-shadow: 5px 5px 0px var(--brown-dark);
-      padding: 18px 20px;
-      margin-bottom: 20px;
+      font-family: 'VT323', 'Pixelify Sans', monospace;
+      font-size: 20px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      position: relative;
-      user-select: none;
+      align-items: flex-start;
+      min-height: 100vh;
     }
 
-    .site-title {
+    .desktop-frame {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card-bg);
+      border: 3px solid var(--brown-dark);
+      box-shadow: 6px 6px 0 var(--brown-wood);
+      padding: 12px;
+    }
+
+    .window-bar {
+      background: linear-gradient(90deg, var(--brown-wood), var(--brown-dark));
+      color: var(--card-bg);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-family: 'Pixelify Sans', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--brown-dark);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      letter-spacing: 0.5px;
+      font-size: 16px;
+      border: 2px solid var(--brown-dark);
     }
 
-    .pixel-icon {
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      background: var(--brown-light);
+      color: var(--brown-dark);
+      border: 2px solid var(--brown-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 8px 16px;
+      border-bottom: 2px dashed var(--brown-wood);
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sys-tag {
+      background: var(--amber-soft);
+      border: 2px solid var(--brown-dark);
+      padding: 4px 10px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: 1px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-window {
+      background: var(--panel-bg);
+      border: 2px solid var(--brown-dark);
+      box-shadow: 4px 4px 0 var(--brown-light);
+    }
+
+    .sub-titlebar {
+      background: var(--brown-light);
+      border-bottom: 2px solid var(--brown-dark);
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+    }
+
+    .viewer-body {
+      padding: 16px;
+      min-height: 360px;
+      background: var(--card-bg);
+    }
+
+    .panel-breadcrumb {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .menu-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-item {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--brown-dark);
+      box-shadow: 3px 3px 0 var(--brown-wood);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 20px;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--amber-soft);
+      transform: translate(-1px, -1px);
+    }
+
+    .menu-item.active {
+      background: var(--green-sage);
+      border-color: var(--green-deep);
+    }
+
+    .plus-box {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--brown-dark);
+      background: var(--amber-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
       flex-shrink: 0;
     }
 
-    .admin-indicator {
-      display: none;
-      position: absolute;
-      right: 12px;
-      bottom: 6px;
+    .section-box {
+      border: 2px solid var(--brown-dark);
+      background: var(--panel-bg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-box h3 {
+      margin: 0 0 8px;
       font-family: 'Pixelify Sans', monospace;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 22px;
       color: var(--green-deep);
     }
 
-    body.admin-active .admin-indicator {
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .tab-btn {
-      background: var(--brown-light);
-      color: var(--brown-dark);
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border: 3px solid var(--brown-dark);
-      box-shadow: 3px 3px 0px var(--brown-dark);
-      cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
-    }
-
-    .tab-btn:hover {
-      background: var(--green-sage);
-    }
-
-    .tab-btn.active {
+    .btn-retro {
       background: var(--green-moss);
-      color: #fbf8f1;
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--brown-dark);
-    }
-
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-      animation: fadeIn 0.2s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .earth-card {
-      background: var(--card-bg);
-      border: 3px solid var(--brown-dark);
-      box-shadow: 6px 6px 0px var(--brown-dark);
-      margin-bottom: 28px;
-      overflow: hidden;
-    }
-
-    .card-header {
-      background: var(--brown-wood);
-      color: #fbf8f1;
+      color: #fff;
+      border: 2px solid var(--brown-dark);
+      box-shadow: 2px 2px 0 var(--brown-dark);
+      padding: 6px 14px;
       font-family: 'Pixelify Sans', monospace;
       font-size: 16px;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-bottom: 3px solid var(--brown-dark);
-    }
-
-    .card-body {
-      padding: 22px 26px;
-      min-height: 180px;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-    }
-
-    .intro-content {
-      font-family: 'VT323', monospace;
-      font-size: 23px;
-      line-height: 1.5;
-      width: 100%;
-      padding: 2px;
-      outline: none;
-    }
-
-    .intro-content p {
-      margin: 0 0 14px 0;
-    }
-
-    .intro-content p:last-child {
-      margin-bottom: 0;
-    }
-
-    .admin-toolbar {
-      display: none;
-      background: var(--amber-soft);
-      border: 2px dashed var(--brown-dark);
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    body.admin-active .admin-toolbar {
-      display: flex;
-    }
-
-    .admin-btn {
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border: 2px solid var(--brown-dark);
-      box-shadow: 2px 2px 0px var(--brown-dark);
-      background: var(--green-sage);
-      color: var(--brown-dark);
       cursor: pointer;
     }
 
-    .admin-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px var(--brown-dark);
+    .btn-retro:hover {
+      background: var(--green-deep);
     }
 
-    .admin-btn.save {
-      background: var(--green-moss);
-      color: #fbf8f1;
-    }
-
-    .admin-btn.close {
-      background: var(--brown-light);
-    }
-
-    .intro-content.editing {
-      background: #ffffff;
-      border: 2px dashed var(--green-moss);
-      padding: 14px;
-    }
-
-    .admin-hint {
-      display: none;
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      border: 2px solid var(--brown-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
       font-family: 'VT323', monospace;
       font-size: 19px;
-      color: var(--brown-wood);
-      margin-top: 14px;
-    }
-
-    body.admin-active .admin-hint {
-      display: block;
     }
   </style>
 </head>
 <body>
-
-  <div class="container">
-
-    <header class="header-banner">
-      <div class="site-title" id="secret-trigger">
-        <span class="pixel-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
-            <rect x="2" y="2" width="12" height="2" fill="#5a7247"/>
-            <rect x="1" y="4" width="14" height="3" fill="#7c5638"/>
-            <rect x="2" y="7" width="12" height="7" fill="#e8decb"/>
-            <rect x="4" y="9" width="3" height="5" fill="#4a3321"/>
-            <rect x="9" y="9" width="3" height="3" fill="#5a7247"/>
-            <rect x="1" y="14" width="14" height="1" fill="#4a3321"/>
-          </svg>
-        </span>
-        <span>mèo mắt mơ</span>
-        <span class="pixel-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
-            <rect x="3" y="2" width="2" height="2" fill="#4a3321"/>
-            <rect x="11" y="2" width="2" height="2" fill="#4a3321"/>
-            <rect x="3" y="4" width="10" height="8" fill="#7c5638"/>
-            <rect x="5" y="7" width="2" height="2" fill="#fbf8f1"/>
-            <rect x="9" y="7" width="2" height="2" fill="#fbf8f1"/>
-            <rect x="7" y="9" width="2" height="1" fill="#e8decb"/>
-            <rect x="2" y="8" width="1" height="1" fill="#4a3321"/>
-            <rect x="13" y="8" width="1" height="1" fill="#4a3321"/>
-            <rect x="4" y="12" width="8" height="2" fill="#5a7247"/>
-          </svg>
-        </span>
+  <div class="desktop-frame">
+    <div class="window-bar">
+      <span>meomatmo.exe</span>
+      <div class="win-controls">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
       </div>
-      <div class="admin-indicator">⚙ chế độ điều hành</div>
-    </header>
+    </div>
 
-    <nav>
-      <button type="button" class="tab-btn active" onclick="openTab('gioi-thieu', this)">o1 giới thiệu</button>
-      <button type="button" class="tab-btn" onclick="openTab('san-pham', this)">o2 sản phẩm</button>
-      <button type="button" class="tab-btn" onclick="openTab('bang-phi', this)">o3 bảng phí</button>
-      <button type="button" class="tab-btn" onclick="openTab('luu-y', this)">o4 lưu ý</button>
-      <button type="button" class="tab-btn" onclick="openTab('phan-hoi', this)">o5 phản hồi</button>
-    </nav>
+    <div class="sub-header">
+      <div class="sys-tag">blu3adw.ryu.sys</div>
+      <div class="brand-title">mèo mắt mơ</div>
+    </div>
 
-    <section id="gioi-thieu" class="earth-card tab-section active">
-      <div class="card-header">o1. giới thiệu</div>
-      <div class="card-body">
-
-        <div class="admin-toolbar">
-          <button type="button" class="admin-btn" id="btn-toggle-edit" onclick="toggleEditIntro()">✎ sửa nội dung</button>
-          <button type="button" class="admin-btn save" onclick="copyCleanHTML()">💾 lưu code</button>
-          <button type="button" class="admin-btn close" onclick="toggleAdmin(false)">đóng</button>
+    <div class="main-grid">
+      <!-- Cửa sổ hiển thị nội dung bên trái -->
+      <div class="sub-window">
+        <div class="sub-titlebar">
+          <span id="viewer-title">trang chủ</span>
+          <span class="win-btn" onclick="openSection('gioi-thieu')">×</span>
         </div>
-
-        <div class="intro-content" id="intro-text" contenteditable="false">
-          <p>"mèo mắt mơ" - là safe-zone của mình, thế nên mình không tiếp những ai có hiềm khích hay không có thiện cảm với mình nhé!</p>
-          <p>ở đây có tên trung, có sign, có cả vài câu trích mình tìm được và rất thích chúng.<br>
-          mình sẽ lưu hết sample mới nhất của mình ở đây (tính từ 2027), nếu tên nào mình ghi chú là chưa có chủ mà khiến bạn ưng ý thì hãy tìm mình qua hộp thư nha.</p>
-          <p>mình nhận đơn nghĩ/giải nghĩa (tùy lúc), còn trích nếu bạn thấy mình update thêm thì đó là sở thích của mình.</p>
-          <p>mình không nhận đơn qua tin nhắn, thường thì sẽ mở bài tìm đơn vào dịp gì đó và sẽ có chút phí nhỏ cho sản phẩm mình gửi đến bạn.</p>
-          <p>mình mong bạn sẽ xem qua thật kĩ sản phẩm, bảng giá, lưu ý trước khi đặt đơn vì mình không muốn những tranh cãi không đáng có xảy ra.</p>
-          <p>khi sử dụng sản phẩm của mình thì hãy ghi nguồn nhé, bạn có thể ghi nguồn "mèo mắt mơ" hoặc "lý duyên trà" một trong hai đều được. cấm bán/tặng lại dưới mọi hình thức, mình phát hiện được thì sẽ thu hồi sản phẩm.</p>
-          <p>cảm ơn bạn đã đọc hết, chúc bạn ngày an lành.</p>
-        </div>
-
-        <div class="admin-hint" id="admin-hint">
-          * mẹo: bấm "✎ sửa nội dung" để gõ trực tiếp vào khung chữ phía trên, xong việc bấm "💾 lưu code" để dán đè lên github.
-        </div>
-
+        <div class="viewer-body" id="viewer-content"></div>
       </div>
-    </section>
 
-    <section id="san-pham" class="earth-card tab-section">
-      <div class="card-header">o2. sản phẩm</div>
-      <div class="card-body"></div>
-    </section>
+      <!-- Cột phải: quản lý thư mục • bảng điều khiển -->
+      <div>
+        <div class="panel-breadcrumb">→ quản lý thư mục • bảng điều khiển</div>
+        <div class="sub-window">
+          <div class="sub-titlebar">
+            <span>bảng điều khiển</span>
+            <div class="win-controls">
+              <span class="win-btn">_</span>
+              <span class="win-btn">□</span>
+              <span class="win-btn">×</span>
+            </div>
+          </div>
 
-    <section id="bang-phi" class="earth-card tab-section">
-      <div class="card-header">o3. bảng phí</div>
-      <div class="card-body"></div>
-    </section>
+          <div class="menu-list">
+            <button class="menu-item active" data-key="gioi-thieu" onclick="openSection('gioi-thieu')">
+              <span class="plus-box">+</span>
+              <span>🏠 giới thiệu</span>
+            </button>
+            <button class="menu-item" data-key="san-pham" onclick="openSection('san-pham')">
+              <span class="plus-box">+</span>
+              <span>🧺 sản phẩm</span>
+            </button>
+            <button class="menu-item" data-key="bang-phi" onclick="openSection('bang-phi')">
+              <span class="plus-box">+</span>
+              <span>🧮 bảng phí</span>
+            </button>
+            <button class="menu-item" data-key="luu-y" onclick="openSection('luu-y')">
+              <span class="plus-box">+</span>
+              <span>⚠️ lưu ý</span>
+            </button>
+            <button class="menu-item" data-key="phan-hoi" onclick="openSection('phan-hoi')">
+              <span class="plus-box">+</span>
+              <span>💬 phản hồi</span>
+            </button>
+            <button class="menu-item" data-key="don-hang" onclick="openSection('don-hang')">
+              <span class="plus-box">+</span>
+              <span>🛒 đơn hàng</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <section id="luu-y" class="earth-card tab-section">
-      <div class="card-header">o4. lưu ý</div>
-      <div class="card-body"></div>
-    </section>
+  <script>
+    const sections = {
+      'gioi-thieu': {
+        title: 'giới thiệu',
+        html: `
+          <div class="section-box">
+            <h3>mèo mắt mơ</h3>
+            <p>chào mừng bạn đến với hệ thống lưu trữ và đặt món của mèo mắt mơ.</p>
+            <p>chọn một mục ở bảng điều khiển bên phải để xem chi tiết.</p>
+          </div>
+        `
+      },
+      'san-pham': {
+        title: 'sản phẩm',
+        html: `
+          <div class="section-box">
+            <h3>danh sách sản phẩm</h3>
+            <p>• bánh quy bơ ấm — 35.000đ</p>
+            <p>• trà sữa gạo rang — 40.000đ</p>
+            <p>• set quà mèo mắt mơ — 120.000đ</p>
+          </div>
+        `
+      },
+      'bang-phi': {
+        title: 'bảng phí',
+        html: `
+          <div class="section-box">
+            <h3>bảng phí & giao nhận</h3>
+            <p>• phí giao tiêu chuẩn: 15.000đ</p>
+            <p>• miễn phí giao cho đơn từ 150.000đ</p>
+          </div>
+        `
+      },
+      'luu-y': {
+        title: 'lưu ý',
+        html: `
+          <div class="section-box">
+            <h3>lưu ý quan trọng</h3>
+            <p>• vui lòng kiểm tra kỹ thông tin trước khi gửi đơn hàng.</p>
+            <p>• các món tươi làm trong ngày nên đặt trước ít nhất 2 tiếng.</p>
+          </div>
+        `
+      },
+      'phan-hoi': {
+        title: 'phản hồi',
+        html: `
+          <div class="section-box">
+            <h3>gửi phản hồi</h3>
+            <label>lời nhắn của bạn</label>
+            <textarea id="fb-input" rows="3" placeholder="nhập góp ý hoặc cảm nhận..."></textarea>
+            <button class="btn-retro" onclick="sendFeedback()">gửi phản hồi</button>
+            <p id="fb-status"></p>
+          </div>
+        `
+      },
+      'don-hang': {
+        title: 'đơn hàng',
+        html: `
+          <div class="section-box">
+            <h3>tạo đơn hàng</h3>
+            <label>tên của bạn</label>
+            <input id="ord-name" type="text" placeholder="nhập tên..." />
+            <label>sản phẩm</label>
+            <select id="ord-item">
+              <option>bánh quy bơ ấm — 35.000đ</option>
+              <option>trà sữa gạo rang — 40.000đ</option>
+              <option>set quà mèo mắt mơ — 120.000đ</option>
+            </select>
+            <button class="btn-retro" onclick="submitOrder()">đặt ngay</button>
+            <p id="ord-status"></p>
+          </div>
+        `
+      }
+    };
 
+    function openSection(key) {
+      const data = sections[key] || sections['gioi-thieu'];
+      document.getElementById('viewer-title').textContent = data.title;
+      document.getElementById('viewer-content').innerHTML = data.html;
+
+      document.querySelectorAll('.menu-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.key === key);
+      });
+    }
+
+    function sendFeedback() {
+      const val = document.getElementById('fb-input')?.value.trim();
+      const status = document.getElementById('fb-status');
+      if (!val) {
+        status.textContent = 'vui lòng nhập nội dung phản hồi.';
+        return;
+      }
+      status.textContent = 'đã ghi nhận phản hồi của bạn!';
+      document.getElementById('fb-input').value = '';
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('ord-name')?.value.trim();
+      const item = document.getElementById('ord-item')?.value;
+      const status = document.getElementById('ord-status');
+      if (!name) {
+        status.textContent = 'vui lòng nhập tên trước khi đặt.';
+        return;
+      }
+      status.textContent = `đã tạo đơn cho ${name}: ${item}.`;
+    }
+
+    openSection('gioi-thieu');
+  </script>
+</body>
+</html>
