@@ -1,388 +1,344 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mèo mắt mơ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meomatmo.exe</title>
+  <!-- Font pixel hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    /* Font hỗ trợ đầy đủ tiếng Việt phong cách retro 2000s / máy tính cổ */
-    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
-
     :root {
-      --bg-earth: #f6efe2;
-      --grid-line: #e4d8c3;
-      --grid-inner: #e9decb;
-      --card-bg: #fbf8f1;
-      --panel-bg: #efe7d6;
-      --brown-dark: #4a3321;
-      --brown-wood: #7c5638;
-      --brown-light: #e8decb;
-      --green-moss: #5a7247;
-      --green-sage: #dce5d2;
-      --green-deep: #3f5231;
-      --amber-soft: #f2e3c2;
-      --text-main: #3d2a1b;
+      --border-dark: #4a3525;
+      --bg-cream: #f8f3e6;
+      --bg-check: #efe6d5;
+      --bar-bg: #e5d7be;
+      --box-bg: #fbf8f1;
+      --shadow-color: #6b523e;
+      --text-main: #3d2b1f;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       text-transform: lowercase;
     }
 
     body {
-      margin: 0;
-      padding: 28px 16px 80px;
-      background-color: var(--bg-earth);
-      /* Nền kẻ ô caro */
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-color: #dcd0bc;
+      font-family: 'VT323', monospace;
       color: var(--text-main);
-      font-family: 'Courier Prime', 'Courier New', monospace;
-      font-size: 16px;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
       min-height: 100vh;
+      padding: 20px;
     }
 
-    .desktop-frame {
+    /* Khung cửa sổ chính */
+    .main-window {
       width: 100%;
-      max-width: 980px;
-      background: var(--card-bg);
-      border: 3px solid var(--brown-dark);
-      box-shadow: 6px 6px 0 var(--brown-wood);
-      padding: 12px;
+      max-width: 1020px;
+      border: 3px solid var(--border-dark);
+      box-shadow: 6px 6px 0px var(--shadow-color);
+      background-color: var(--bg-cream);
+      /* Nền kẻ caro */
+      background-image:
+        linear-gradient(45deg, var(--bg-check) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--bg-check) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--bg-check) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--bg-check) 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0;
     }
 
-    .window-bar {
-      background: linear-gradient(90deg, var(--brown-wood), var(--brown-dark));
-      color: var(--card-bg);
-      padding: 6px 10px;
+    /* Thanh tiêu đề trên cùng */
+    .top-bar {
+      background-color: var(--border-dark);
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-      border: 2px solid var(--brown-dark);
+      border-bottom: 3px solid var(--border-dark);
+    }
+
+    .sys-badge {
+      background-color: var(--bg-cream);
+      border: 2px solid var(--border-dark);
+      padding: 2px 12px;
+      font-size: 20px;
+      letter-spacing: 0.5px;
     }
 
     .win-controls {
       display: flex;
-      gap: 4px;
+      gap: 6px;
     }
 
     .win-btn {
-      width: 22px;
-      height: 22px;
-      background: var(--brown-light);
-      color: var(--brown-dark);
-      border: 2px solid var(--brown-dark);
-      display: inline-flex;
-      align-items: center;
+      width: 24px;
+      height: 24px;
+      background-color: var(--bg-cream);
+      border: 2px solid var(--border-dark);
+      display: flex;
       justify-content: center;
-      font-family: 'Courier Prime', monospace;
-      font-size: 14px;
+      align-items: center;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       user-select: none;
     }
 
-    .win-btn:hover {
-      background: var(--amber-soft);
+    .win-btn:active {
+      transform: translate(1px, 1px);
     }
 
+    /* Phần đầu bên trong cửa sổ */
     .sub-header {
+      padding: 18px 28px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 8px 16px;
-      border-bottom: 2px dashed var(--brown-wood);
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
+      border-bottom: 2px dashed rgba(74, 53, 37, 0.35);
     }
 
-    .sys-tag {
-      background: var(--amber-soft);
-      border: 2px solid var(--brown-dark);
-      padding: 5px 12px;
-      font-family: 'Courier Prime', monospace;
-      font-weight: 700;
-      font-size: 15px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .exe-name {
+      font-size: 24px;
     }
 
     .brand-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 32px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 38px;
       font-weight: 700;
-      color: var(--brown-dark);
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
     }
 
-    .main-grid {
+    /* Khu vực nội dung 2 cột */
+    .workspace {
+      padding: 24px 28px 36px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 32px;
       align-items: start;
     }
 
-    @media (max-width: 780px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* Cửa sổ con chung */
     .sub-window {
-      background: var(--panel-bg);
-      border: 2px solid var(--brown-dark);
-      box-shadow: 4px 4px 0 var(--brown-light);
+      background-color: var(--box-bg);
+      border: 2px solid var(--border-dark);
+      box-shadow: 4px 4px 0px rgba(74, 53, 37, 0.25);
     }
 
-    .sub-titlebar {
-      background: var(--brown-light);
-      border-bottom: 2px solid var(--brown-dark);
+    .sub-window-bar {
+      background-color: var(--bar-bg);
+      border-bottom: 2px solid var(--border-dark);
       padding: 6px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
+      font-size: 20px;
     }
 
-    .title-with-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .sub-window-bar .win-btn {
+      width: 20px;
+      height: 20px;
+      font-size: 14px;
     }
 
-    /* Khung bên trái cũng kẻ ô caro nhẹ nhàng */
-    .viewer-body {
+    /* Khung "xin chào" bên trái */
+    .welcome-body {
       padding: 16px;
-      min-height: 365px;
-      background-color: var(--card-bg);
-      background-image:
-        linear-gradient(to right, var(--grid-inner) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-inner) 1px, transparent 1px);
-      background-size: 24px 24px;
     }
 
-    .panel-breadcrumb {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--green-deep);
-      margin-bottom: 10px;
-      padding-left: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .welcome-inner {
+      border: 2px solid var(--border-dark);
+      background-color: #f4ecdc;
+      padding: 22px 20px;
+      font-size: 21px;
+      line-height: 1.45;
+    }
+
+    .welcome-inner h2 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-inner p + p {
+      margin-top: 14px;
+    }
+
+    /* Cột phải */
+    .breadcrumb {
+      font-size: 20px;
+      margin-bottom: 8px;
     }
 
     .menu-list {
-      padding: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .menu-item {
-      width: 100%;
-      background: var(--card-bg);
-      border: 2px solid var(--brown-dark);
-      box-shadow: 3px 3px 0 var(--brown-wood);
-      padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 18px;
-      color: var(--text-main);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.08s ease, background 0.12s ease;
-    }
-
-    .menu-item:hover {
-      background: var(--amber-soft);
-      transform: translate(-1px, -1px);
-    }
-
-    .menu-item.active {
-      background: var(--green-sage);
-      border-color: var(--green-deep);
-      box-shadow: 3px 3px 0 var(--green-deep);
-    }
-
-    .plus-box {
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--brown-dark);
-      background: var(--amber-soft);
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      font-family: 'Courier Prime', monospace;
-      font-weight: 700;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .cute-icon {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      image-rendering: pixelated;
-    }
-
-    .section-box {
-      border: 2px solid var(--brown-dark);
-      background: var(--panel-bg);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 3px 3px 0 var(--brown-light);
-    }
-
-    .section-box h3 {
-      margin: 0 0 10px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 21px;
-      color: var(--green-deep);
-      border-bottom: 1.5px dashed var(--brown-wood);
-      padding-bottom: 6px;
-    }
-
-    .section-box p {
-      margin: 8px 0;
-      line-height: 1.55;
-      font-size: 15px;
-    }
-
-    label {
-      display: block;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      margin-top: 8px;
-      color: var(--brown-dark);
-    }
-
-    .btn-retro {
-      margin-top: 4px;
-      background: var(--green-moss);
-      color: #fff;
-      border: 2px solid var(--brown-dark);
-      box-shadow: 2px 2px 0 var(--brown-dark);
-      padding: 7px 16px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .btn-retro:hover {
-      background: var(--green-deep);
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 8px 10px;
-      margin-top: 4px;
-      margin-bottom: 10px;
-      border: 2px solid var(--brown-dark);
-      background: var(--card-bg);
+      gap: 12px;
+      background-color: var(--box-bg);
+      border: 2px solid var(--border-dark);
+      box-shadow: 2px 2px 0px rgba(74, 53, 37, 0.2);
+      padding: 10px 16px;
+      font-family: 'VT323', monospace;
+      font-size: 24px;
       color: var(--text-main);
-      font-family: 'Courier Prime', monospace;
-      font-size: 15px;
-      outline: none;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
     }
 
-    input:focus, textarea:focus, select:focus {
-      background: #fffdf7;
-      border-color: var(--green-moss);
+    .menu-item:hover,
+    .menu-item.active {
+      background-color: #e3ebd8;
+    }
+
+    .menu-item:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .menu-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 30px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="desktop-frame">
-    <div class="window-bar">
-      <span class="title-with-icon">
-        <svg class="cute-icon" style="width:18px;height:18px;" viewBox="0 0 16 16" fill="none">
-          <rect x="1" y="2" width="14" height="12" fill="#fbf8f1" stroke="#4a3321" stroke-width="1.5"/>
-          <rect x="1" y="2" width="14" height="4" fill="#d9a574"/>
-          <circle cx="4" cy="4" r="1" fill="#4a3321"/>
-        </svg>
-        meomatmo.exe
-      </span>
+
+  <div class="main-window">
+    <!-- Thanh tiêu đề trên cùng -->
+    <div class="top-bar">
+      <div class="sys-badge">blu3adw.ryu.sys</div>
       <div class="win-controls">
-        <span class="win-btn">_</span>
-        <span class="win-btn">□</span>
-        <span class="win-btn">×</span>
+        <div class="win-btn">-</div>
+        <div class="win-btn">□</div>
+        <div class="win-btn">x</div>
       </div>
     </div>
 
+    <!-- Dòng tiêu đề meomatmo.exe & mèo mắt mơ -->
     <div class="sub-header">
-      <div class="sys-tag">
-        <!-- Icon mèo cute SVG -->
-        <svg class="cute-icon" viewBox="0 0 24 24" fill="none">
-          <path d="M5 10L4 4L9 7H15L20 4L19 10C20 12 20 18 12 19C4 18 4 12 5 10Z" fill="#f7e7ce" stroke="#4a3321" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M6.5 6.5L8.5 8L6 9Z" fill="#e59d8d"/>
-          <path d="M17.5 6.5L15.5 8L18 9Z" fill="#e59d8d"/>
-          <circle cx="9.2" cy="12.5" r="1.2" fill="#4a3321"/>
-          <circle cx="14.8" cy="12.5" r="1.2" fill="#4a3321"/>
-          <ellipse cx="7.2" cy="14.3" rx="1.3" ry="0.7" fill="#f0b6a8"/>
-          <ellipse cx="16.8" cy="14.3" rx="1.3" ry="0.7" fill="#f0b6a8"/>
-          <path d="M11 13.8L12 14.8L13 13.8" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        blu3adw.ryu.sys
-      </div>
+      <div class="exe-name">meomatmo.exe</div>
       <div class="brand-title">mèo mắt mơ</div>
     </div>
 
-    <div class="main-grid">
-      <!-- Cửa sổ hiển thị nội dung bên trái -->
+    <!-- Khu vực 2 cửa sổ chính -->
+    <div class="workspace">
+      <!-- Cột trái: cửa sổ xin chào -->
       <div class="sub-window">
-        <div class="sub-titlebar">
-          <span id="viewer-title">giới thiệu</span>
-          <span class="win-btn" onclick="openSection('gioi-thieu')">×</span>
+        <div class="sub-window-bar">
+          <span>xin chào</span>
+          <div class="win-btn">x</div>
         </div>
-        <div class="viewer-body" id="viewer-content"></div>
+        <div class="welcome-body">
+          <div class="welcome-inner" id="content-display">
+            <h2>mèo mắt mơ</h2>
+            <p>chào mừng bạn đến với ổ mèo lười của mình</p>
+            <p>chọn một mục ở bảng điều khiển bên phải để xem chi tiết</p>
+          </div>
+        </div>
       </div>
 
-      <!-- Cột phải: quản lý thư mục • bảng điều khiển -->
+      <!-- Cột phải: quản lí thư mục & bảng điều khiển -->
       <div>
-        <div class="panel-breadcrumb">
-          <span>→</span>
-          <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none">
-            <path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V7Z" fill="#f2d593" stroke="#4a3321" stroke-width="2"/>
-          </svg>
-          <span>quản lý thư mục • bảng điều khiển</span>
-        </div>
+        <div class="breadcrumb">↳ quản lí thư mục</div>
         <div class="sub-window">
-          <div class="sub-titlebar">
-            <span class="title-with-icon">
-              <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none">
-                <path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V7Z" fill="#e8c37a" stroke="#4a3321" stroke-width="2"/>
-              </svg>
-              bảng điều khiển
-            </span>
+          <div class="sub-window-bar">
+            <span>bảng điều khiển</span>
             <div class="win-controls">
-              <span class="win-btn">_</span>
-              <span class="win-btn">□</span>
-              <span class="win-btn">×</span>
+              <div class="win-btn">-</div>
+              <div class="win-btn">□</div>
+              <div class="win-btn">x</div>
             </div>
           </div>
 
           <div class="menu-list">
-            <button class="menu-item active" data-key="gioi-thieu" onclick="openSection('gioi-thieu')">
-              <span class="plus-box">+</span>
-              <svg class="cute-icon" viewBox="0 0 24 24" fill="none">
-                <path d="M4 11L12 4L20 11V19C20 19.6 19.6 20 19 20H5C4.4 20 4 19.6 4 19V11Z" fill="#f7e7ce" stroke="#4a3321" stroke-width="2" stroke-linejoin="round"/>
+            <button class="menu-item active" onclick="showTab('gioithieu', this)">
+              <span class="menu-icon">🐱</span>
+              <span>giới thiệu</span>
+            </button>
+            <button class="menu-item" onclick="showTab('sanpham', this)">
+              <span class="menu-icon">🥖</span>
+              <span>sản phẩm</span>
+            </button>
+            <button class="menu-item" onclick="showTab('bangphi', this)">
+              <span class="menu-icon">☕</span>
+              <span>bảng phí</span>
+            </button>
+            <button class="menu-item" onclick="showTab('luuy', this)">
+              <span class="menu-icon">🐾</span>
+              <span>lưu ý</span>
+            </button>
+            <button class="menu-item" onclick="showTab('phanhoi', this)">
+              <span class="menu-icon">💬</span>
+              <span>phản hồi</span>
+            </button>
+            <button class="menu-item" onclick="showTab('donhang', this)">
+              <span class="menu-icon">🍫</span>
+              <span>đơn hàng</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = {
+      gioithieu: `
+        <h2>mèo mắt mơ</h2>
+        <p>chào mừng bạn đến với ổ mèo lười của mình</p>
+        <p>chọn một mục ở bảng điều khiển bên phải để xem chi tiết</p>
+      `,
+      sanpham: `
+        <h2>sản phẩm</h2>
+        <p>danh sách các món đồ và dịch vụ hiện có tại mèo mắt mơ.</p>
+      `,
+      bangphi: `
+        <h2>bảng phí</h2>
+        <p>thông tin chi tiết về mức giá và các gói đặt món.</p>
+      `,
+      luuy: `
+        <h2>lưu ý</h2>
+        <p>vui lòng đọc kỹ các quy định trước khi gửi yêu cầu nhé.</p>
+      `,
+      phanhoi: `
+        <h2>phản hồi</h2>
+        <p>đánh giá và nhận xét từ những vị khách đã ghé thăm.</p>
+      `,
+      donhang: `
+        <h2>đơn hàng</h2>
+        <p>kiểm tra trạng thái đơn hàng hoặc gửi yêu cầu đặt mới.</p>
+      `
+    };
+
+    function showTab(key, btn) {
+      document.getElementById('content-display').innerHTML = tabs[key];
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
